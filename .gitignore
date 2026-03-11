@@ -1,0 +1,28 @@
+# Recordings folder
+recordings/
+
+# Audio files
+*.mp3
+songs/*.mp3
+commentary/*.mp3
+audio/*.mp3
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor directories
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node modules (if you add npm later)
+node_modules/
+
+# Python cache (if you use Python scripts)
+__pycache__/
+*.py[cod]
+*.pyc

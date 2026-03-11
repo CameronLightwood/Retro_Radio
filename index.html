@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Radio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background">
+        <div class="scanlines"></div>
+        
+        <div class="radio-container">
+            <div class="radio-body">
+                <!-- Radio Header -->
+                <div class="radio-header">
+                    <h1 class="radio-title">RETRO RADIO</h1>
+                    <div class="power-switch-container">
+                        <div class="power-label" id="powerLabel">OFF</div>
+                        <label class="power-switch">
+                            <input type="checkbox" id="powerBtn">
+                            <span class="power-slider"></span>
+                        </label>
+                    </div>
+                    <div class="led-indicator" id="ledIndicator"></div>
+                </div>
+
+                <!-- Frequency Display -->
+                <div class="frequency-display">
+                    <div class="display-screen">
+                        <div class="static-overlay"></div>
+                        <div class="frequency-text">
+                            <span class="freq-number" id="frequencyDisplay">98.5</span>
+                            <span class="freq-unit">FM</span>
+                        </div>
+                        <div class="station-name" id="stationName">ROCK RADIO</div>
+                        <div class="now-playing" id="nowPlaying">Now Playing...</div>
+                        <div class="track-progress">
+                            <div class="track-time">
+                                <span id="currentTime">0:00</span>
+                                <span id="totalTime">0:00</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tuning Dial -->
+                <div class="tuning-section">
+                    <div class="dial-container">
+                        <div class="dial-markings">
+                            <div class="marking" style="left: 10%;">88</div>
+                            <div class="marking" style="left: 30%;">92</div>
+                            <div class="marking" style="left: 50%;">96</div>
+                            <div class="marking" style="left: 70%;">100</div>
+                            <div class="marking" style="left: 90%;">104</div>
+                        </div>
+                        <div class="tuning-indicator" id="tuningIndicator"></div>
+                        <input type="range" class="tuning-slider" id="tuningSlider" min="0" max="100" value="50">
+                    </div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="controls">
+                    <div class="control-wrapper">
+                        <button class="btn-control btn-prev" id="prevStation" title="Previous Station (←)"></button>
+                        <div class="control-label">◄◄ PREV</div>
+                    </div>
+                    <div class="control-wrapper">
+                        <button class="btn-control btn-next" id="nextStation" title="Next Station (→)"></button>
+                        <div class="control-label">NEXT ►►</div>
+                    </div>
+                    <div class="control-wrapper">
+                        <button class="btn-control btn-random" id="randomStation" title="Random Station (R)"></button>
+                        <div class="control-label">⟲ RANDOM</div>
+                    </div>
+                </div>
+
+                <!-- Volume Control -->
+                <div class="volume-section">
+                    <div class="volume-label">VOLUME</div>
+                    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+                    <div class="volume-display" id="volumeDisplay">70</div>
+                </div>
+
+                <!-- Station List -->
+                <div class="station-list">
+                    <div class="station-list-header">STATIONS</div>
+                    <div class="station-buttons" id="stationButtons">
+                        <!-- Station buttons will be dynamically added here -->
+                    </div>
+                </div>
+
+                <!-- Speaker Grills -->
+                <div class="speakers">
+                    <div class="speaker speaker-left">
+                        <div class="speaker-grill"></div>
+                    </div>
+                    <div class="speaker speaker-right">
+                        <div class="speaker-grill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructions Panel -->
+            <div class="instructions">
+                <h3>🎮 CONTROLS</h3>
+                <ul>
+                    <li><kbd>R</kbd> - Random Station</li>
+                    <li><kbd>←</kbd> / <kbd>→</kbd> - Previous/Next Station</li>
+                    <li><kbd>Space</kbd> - Power On/Off</li>
+                    <li><kbd>↑</kbd> / <kbd>↓</kbd> - Volume Up/Down</li>
+                    <li><kbd>1-4</kbd> - Quick Station Select</li>
+                    <li>Mouse - Click buttons or station presets</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="audioPlayer" preload="auto"></audio>
+    <audio id="staticNoise" loop>
+        <source src="audio/static.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="clickSound" preload="auto" src="audio/click.mp3"></audio>
+    <audio id="turnSound" preload="auto" src="audio/turn.mp3"></audio>
+
+    <script src="commentary/commentary_data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

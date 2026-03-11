@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio Setup Test</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: #1a1a2e;
+            color: #00ff88;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #ff6b35;
+            text-align: center;
+        }
+        .test-section {
+            background: #0a0a1a;
+            border: 2px solid #4a3560;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .test-section h2 {
+            color: #ffaa00;
+            margin-top: 0;
+        }
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        .status.pass {
+            background: #00ff88;
+            color: #000;
+        }
+        .status.fail {
+            background: #ff1744;
+            color: #fff;
+        }
+        .status.pending {
+            background: #ffaa00;
+            color: #000;
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        li {
+            padding: 8px 0;
+            border-bottom: 1px solid #2a2a4e;
+        }
+        li:last-child {
+            border-bottom: none;
+        }
+        button {
+            background: linear-gradient(145deg, #ff6b35, #ff4500);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+        button:hover {
+            background: linear-gradient(145deg, #ff8855, #ff6633);
+        }
+        .center {
+            text-align: center;
+        }
+        .file-list {
+            background: #000;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+        a {
+            color: #00ffff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Radio Setup Test</h1>
+    <p class="center">Use this page to verify your audio files are properly configured.</p>
+
+    <div class="test-section">
+        <h2>📂 File Structure Check</h2>
+        <p>Checking if required folders exist...</p>
+        <ul id="folderCheck">
+            <li>🔍 Checking folders...</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>🎵 Music Files</h2>
+        <p>Expected music files in <code>songs/</code> folder:</p>
+        <div class="file-list" id="musicFiles">
+            <div>❓ freebird.mp3</div>
+            <div>❓ running_down_a_dream.mp3</div>
+            <div>❓ gravity.mp3</div>
+            <div>❓ hotel_california.mp3</div>
+            <div>❓ bohemian_rhapsody.mp3</div>
+            <div>❓ stairway_to_heaven.mp3</div>
+            <div>❓ born_to_run.mp3</div>
+            <div>❓ blackhole_sun.mp3</div>
+        </div>
+        <p><small>⚠️ This page cannot check if files exist (browser security). Check the folder manually.</small></p>
+    </div>
+
+    <div class="test-section">
+        <h2>🎙️ Commentary Files</h2>
+        <p>Expected commentary files in <code>commentary/</code> folder (optional):</p>
+        <div class="file-list" id="commentaryFiles">
+            <div>❓ freebird_intro.mp3</div>
+            <div>❓ running_intro.mp3</div>
+            <div>❓ gravity_intro.mp3</div>
+            <div>❓ hotel_intro.mp3</div>
+            <div>❓ bohemian_intro.mp3</div>
+            <div>❓ stairway_intro.mp3</div>
+            <div>❓ born_to_run_intro.mp3</div>
+            <div>❓ blackhole_intro.mp3</div>
+        </div>
+        <p><small>📝 Commentary is optional. The radio works without it!</small></p>
+    </div>
+
+    <div class="test-section">
+        <h2>🔊 Sound Effects</h2>
+        <p>Expected files in <code>audio/</code> folder (optional):</p>
+        <div class="file-list">
+            <div>❓ static.mp3 - Radio tuning static</div>
+        </div>
+        <p><small>📝 Sound effects are optional.</small></p>
+    </div>
+
+    <div class="test-section">
+        <h2>🌐 Internet Radio Test</h2>
+        <p>Testing connection to Radio Browser API...</p>
+        <div id="internetTest">
+            <span class="status pending">Testing...</span>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>✅ Quick Test</h2>
+        <p>Test if your browser can play audio:</p>
+        <div class="center">
+            <button onclick="testAudio('songs/freebird.mp3')">Test Music File</button>
+            <button onclick="testAudio('commentary/freebird_intro.mp3')">Test Commentary</button>
+            <button onclick="testAudio('audio/static.mp3')">Test Static Sound</button>
+        </div>
+        <div id="audioTestResult" style="margin-top: 20px; text-align: center;"></div>
+    </div>
+
+    <div class="test-section center">
+        <h2>🚀 Ready to Launch?</h2>
+        <p>If everything looks good, start the radio!</p>
+        <a href="index.html"><button style="font-size: 20px; padding: 20px 40px;">🎵 LAUNCH RADIO 🎵</button></a>
+    </div>
+
+    <div class="test-section">
+        <h2>📚 Helpful Resources</h2>
+        <ul>
+            <li>📖 <a href="README.md">README.md</a> - Full documentation</li>
+            <li>🚀 <a href="QUICKSTART.md">QUICKSTART.md</a> - Quick start guide</li>
+            <li>🎨 <a href="CUSTOMIZATION.md">CUSTOMIZATION.md</a> - Customization guide</li>
+            <li>🎙️ <a href="COMMENTARY_GUIDE.md">COMMENTARY_GUIDE.md</a> - How to create DJ intros</li>
+            <li>📁 <a href="songs/README.txt">songs/README.txt</a> - Music file instructions</li>
+            <li>📁 <a href="commentary/README.txt">commentary/README.txt</a> - Commentary instructions</li>
+        </ul>
+    </div>
+
+    <script>
+        // Test internet connectivity for Radio Browser API
+        async function testInternetRadio() {
+            const testDiv = document.getElementById('internetTest');
+            try {
+                const response = await fetch('https://de1.api.radio-browser.info/json/stations/bytag/rock?limit=1');
+                if (response.ok) {
+                    testDiv.innerHTML = '<span class="status pass">✅ PASS</span><br><small>Can access internet radio stations!</small>';
+                } else {
+                    testDiv.innerHTML = '<span class="status fail">❌ FAIL</span><br><small>API responded but with error</small>';
+                }
+            } catch (error) {
+                testDiv.innerHTML = '<span class="status fail">❌ FAIL</span><br><small>Cannot reach Radio Browser API. Check internet connection.</small>';
+            }
+        }
+
+        // Test audio file
+        function testAudio(filepath) {
+            const resultDiv = document.getElementById('audioTestResult');
+            resultDiv.innerHTML = `<span class="status pending">Testing ${filepath}...</span>`;
+            
+            const audio = new Audio(filepath);
+            
+            audio.onerror = () => {
+                resultDiv.innerHTML = `
+                    <span class="status fail">❌ FAILED</span><br>
+                    <small>File not found: ${filepath}</small><br>
+                    <small>Make sure the file exists in the correct folder.</small>
+                `;
+            };
+            
+            audio.onloadeddata = () => {
+                resultDiv.innerHTML = `
+                    <span class="status pass">✅ SUCCESS</span><br>
+                    <small>File loaded: ${filepath}</small><br>
+                    <small>Playing for 2 seconds...</small>
+                `;
+                audio.play();
+                setTimeout(() => {
+                    audio.pause();
+                    resultDiv.innerHTML += '<br><small>✅ Audio test complete!</small>';
+                }, 2000);
+            };
+        }
+
+        // Run tests on load
+        window.onload = () => {
+            testInternetRadio();
+            
+            // Check folders (visual only, can't actually check file system from browser)
+            const folderCheck = document.getElementById('folderCheck');
+            folderCheck.innerHTML = `
+                <li>📁 songs/ - Place music files here</li>
+                <li>📁 commentary/ - Place DJ commentary here (optional)</li>
+                <li>📁 audio/ - Place sound effects here (optional)</li>
+                <li><br><small>⚠️ Browser security prevents checking if folders exist. Please verify manually.</small></li>
+            `;
+        };
+    </script>
+</body>
+</html>
